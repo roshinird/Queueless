@@ -1,0 +1,43 @@
+{
+  "name": "queueless-backend",
+  "version": "1.0.0",
+  "description": "Queueless - Real-time Online Queue Management System",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "check:socket-auth": "node scripts/socket-auth.test.js",
+    "check:socket-rooms": "node scripts/socket-room-auth.test.js",
+    "list:socket-events": "node scripts/socket-events.test.js",
+    "check:push": "node test-push-subscription.js",
+    "monitor:socket-delivery": "node tests/socketDelivery.test.js"
+  },
+  "keywords": [
+    "queueless",
+    "queue-management",
+    "real-time",
+    "mern"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.23.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "socket.io": "^4.8.4",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11",
+    "socket.io-client": "^4.8.4"
+  }
+}

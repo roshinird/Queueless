@@ -5,6 +5,7 @@ const router = express.Router();
 const {
   createQueue,
   getAllQueues,
+  getAvailableQueues,
   getQueueById,
   updateQueue,
   pauseQueue,
@@ -27,7 +28,13 @@ const {
 // ========================================
 // AUTHENTICATION & AUTHORIZATION
 // ========================================
-
+// Customers can view active queues
+router.get(
+  "/available",
+  authenticate,
+  authorize("user"),
+  getAvailableQueues
+);
 // All routes below require an authenticated admin
 router.use(authenticate);
 router.use(authorize("admin"));

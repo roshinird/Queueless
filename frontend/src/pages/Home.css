@@ -1,0 +1,271 @@
+
+/* Home page layout */
+.home-hero {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 650px;
+  margin: 0 auto;
+  padding: 80px 64px;
+
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* Left content */
+.home-copy {
+  width: 100%;
+  max-width: 720px;
+}
+
+.home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  color: #15803d;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.home-badge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.home-heading {
+  margin-top: 18px;
+  font-size: clamp(48px, 4.7vw, 76px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  color: #17251d;
+}
+
+.home-heading span {
+  display: block;
+  margin-top: 12px;
+  color: #16a34a;
+}
+
+.home-description {
+  max-width: 690px;
+  margin-top: 26px;
+  color: #6b7280;
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+/* Buttons */
+.home-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.home-primary-button,
+.home-secondary-button {
+  min-height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 16px 30px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.home-primary-button {
+  background: #16a34a;
+  color: white;
+  box-shadow: 0 7px 18px rgba(22, 163, 74, 0.16);
+}
+
+.home-primary-button:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+.home-secondary-button {
+  border: 1px solid #d1d5db;
+  background: white;
+  color: #374151;
+}
+
+.home-secondary-button:hover {
+  border-color: #16a34a;
+  color: #16a34a;
+  transform: translateY(-2px);
+}
+
+/* Right information card */
+.home-card-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  transform: translateX(18px);
+}
+
+.home-card {
+  width: 100%;
+  max-width: 690px;
+  padding: 34px;
+  border: 1px solid #f0f2f0;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+}
+
+.home-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.home-card-subtitle {
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.home-card-heading h2 {
+  margin-top: 8px;
+  color: #17251d;
+  font-size: 29px;
+  font-weight: 750;
+}
+
+.home-clock-icon {
+  color: #16a34a;
+}
+
+.home-card-items {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.home-card-item {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.home-feature-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #15803d;
+  background: #f0fdf4;
+  border-radius: 12px;
+}
+
+.home-card-item h3 {
+  color: #17251d;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.home-card-item p {
+  margin-top: 6px;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .home-hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding: 65px 40px;
+  }
+
+  .home-card-wrapper {
+    transform: translateX(8px);
+  }
+
+  .home-card {
+    padding: 25px;
+  }
+
+  .home-heading {
+    font-size: 52px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    padding: 55px 25px;
+  }
+
+  .home-copy {
+    max-width: 100%;
+  }
+
+  .home-heading {
+    font-size: 46px;
+    letter-spacing: -1.5px;
+  }
+
+  .home-description {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .home-buttons {
+    gap: 15px;
+    margin-top: 32px;
+  }
+
+  .home-primary-button,
+  .home-secondary-button {
+    min-height: 54px;
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+
+  .home-card-wrapper {
+    transform: none;
+  }
+
+  .home-card {
+    max-width: 100%;
+    padding: 24px;
+  }
+
+  .home-card-heading h2 {
+    font-size: 24px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 400px) {
+  .home-heading {
+    font-size: 39px;
+  }
+
+  .home-buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-primary-button,
+  .home-secondary-button {
+    width: 100%;
+  }
+}

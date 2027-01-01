@@ -642,9 +642,13 @@ const completeToken = async (req, res, next) => {
 // SKIP TOKEN
 // ========================================
 
-// PATCH /api/admin/tokens/:tokenId/skip
+// PATCH /api/admin/tokens/:tokenId/cancel
 
-const skipToken = async (req, res, next) => {
+
+// CANCEL TOKEN
+// PATCH /api/admin/tokens/:tokenId/cancel
+
+const cancelToken = async (req, res) => {
   const session = await mongoose.startSession();
 
   try {
@@ -655,7 +659,7 @@ const skipToken = async (req, res, next) => {
       throw createError("Invalid token ID");
     }
 
-    let skippedToken;
+    let cancelledToken;
     let queueId;
 
     await session.withTransaction(async () => {
@@ -685,7 +689,7 @@ const skipToken = async (req, res, next) => {
       }).session(session);
 
       if (!token) {
-        throw createError("Token cannot be skipped");
+        throw createError("Token cannot be cancelled");
       }
 
       const now = new Date();
@@ -700,7 +704,7 @@ const skipToken = async (req, res, next) => {
         );
       }
 
-      token.status = TOKEN_STATUS.SKIPPED;
+      token.status = TOKEN_STATUS.CANCELLED;
       token.completedAt = now;
       token.estimatedWaitingTime = 0;
 
@@ -712,24 +716,24 @@ const skipToken = async (req, res, next) => {
         session
       );
 
-      skippedToken = token;
+      cancelledToken = token;
       queueId = queue._id;
     });
 
     emitTokenStatusUpdate({
-      token: skippedToken,
+      token: cancelledToken,
       queueId,
       adminId,
-      event: "token:skipped",
-      message: "Your token has been skipped",
+      event: "token:cancelled",
+      message: "Your token has been cancelled by the admin",
     });
 
     await emitWaitingPositionUpdates(queueId);
 
     return res.status(200).json({
       success: true,
-      message: "Token skipped successfully",
-      token: skippedToken,
+      message: "Token cancelled successfully",
+      token: cancelledToken,
     });
   } catch (error) {
     next(error);
@@ -737,6 +741,7 @@ const skipToken = async (req, res, next) => {
     await session.endSession();
   }
 };
+
 
 // ========================================
 // EXPORT
@@ -746,5 +751,5 @@ module.exports = {
   getQueueTokens,
   startProcessing,
   completeToken,
-  skipToken,
+  cancelToken,
 };

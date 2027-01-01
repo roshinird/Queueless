@@ -1,0 +1,13 @@
+
+### Get Available Queues
+GET http://localhost:5000/api/queues/available
+Authorization: Bearer YOUR_CUSTOMER_TOKEN
+
+### Customer Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "YOUR_CUSTOMER_EMAIL",
+  "password": "YOUR_CUSTOMER_PASSWORD"
+}

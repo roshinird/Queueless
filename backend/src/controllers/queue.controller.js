@@ -67,6 +67,47 @@ const getAllQueues = async (req, res, next) => {
   }
 };
 
+// Get all active queues for customers
+const getAvailableQueues = async (req, res, next) => {
+  try {
+    const queues = await Queue.find({
+      status: "active",
+    })
+      .select(
+        "name description queueCode averageServiceTime maxQueueCapacity status createdAt"
+      )
+      .sort({ createdAt: -1 });
+
+    const queuesWithAvailability = await Promise.all(
+      queues.map(async (queue) => {
+        const waitingCount = await Token.countDocuments({
+          queue: queue._id,
+          status: { $in: ["WAITING", "PROCESSING"] },
+        });
+
+        return {
+          ...queue.toObject(),
+          waitingCount,
+          availableCapacity: Math.max(
+            0,
+            queue.maxQueueCapacity - waitingCount
+          ),
+        };
+      })
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Available queues retrieved successfully",
+      count: queuesWithAvailability.length,
+      queues: queuesWithAvailability,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
 // Get a single queue by ID
 const getQueueById = async (req, res, next) => {
   try {
@@ -373,6 +414,7 @@ const clearQueue = async (req, res, next) => {
 module.exports = {
   createQueue,
   getAllQueues,
+  getAvailableQueues,
   getQueueById,
   updateQueue,
   pauseQueue,

@@ -10,7 +10,7 @@ const {
   getQueueTokens,
   startProcessing,
   completeToken,
-  skipToken,
+  cancelToken,
 } = require("../controllers/adminToken.controller");
 
 /**
@@ -20,26 +20,21 @@ const {
  *   description: Admin dashboard and queue token management
  */
 
+router.use(authenticate);
+router.use(authorize("admin"));
+
 /**
  * @swagger
  * /api/admin/dashboard:
  *   get:
  *     summary: Get admin dashboard
- *     description: Returns the authenticated admin's dashboard information.
  *     tags: [Admin]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Admin dashboard retrieved successfully
- *       401:
- *         description: Authentication required or invalid token
- *       403:
- *         description: Admin access required
  */
-router.use(authenticate);
-router.use(authorize("admin"));
-
 router.get("/dashboard", (req, res) => {
   return res.status(200).json({
     success: true,
@@ -53,7 +48,6 @@ router.get("/dashboard", (req, res) => {
  * /api/admin/tokens/queue/{queueId}:
  *   get:
  *     summary: Get tokens belonging to a queue
- *     description: Retrieves the tokens associated with a specific queue.
  *     tags: [Admin]
  *     security:
  *       - bearerAuth: []
@@ -63,16 +57,9 @@ router.get("/dashboard", (req, res) => {
  *         required: true
  *         schema:
  *           type: string
- *         description: ID of the queue
  *     responses:
  *       200:
  *         description: Queue tokens retrieved successfully
- *       401:
- *         description: Authentication required or invalid token
- *       403:
- *         description: Admin access required
- *       404:
- *         description: Queue not found
  */
 router.get("/tokens/queue/:queueId", getQueueTokens);
 
@@ -81,7 +68,6 @@ router.get("/tokens/queue/:queueId", getQueueTokens);
  * /api/admin/tokens/{tokenId}/process:
  *   patch:
  *     summary: Start processing a token
- *     description: Starts processing the specified customer token.
  *     tags: [Admin]
  *     security:
  *       - bearerAuth: []
@@ -91,18 +77,9 @@ router.get("/tokens/queue/:queueId", getQueueTokens);
  *         required: true
  *         schema:
  *           type: string
- *         description: ID of the token
  *     responses:
  *       200:
  *         description: Token processing started
- *       401:
- *         description: Authentication required or invalid token
- *       403:
- *         description: Admin access required
- *       404:
- *         description: Token not found
- *       409:
- *         description: Token processing conflict
  */
 router.patch("/tokens/:tokenId/process", startProcessing);
 
@@ -111,7 +88,6 @@ router.patch("/tokens/:tokenId/process", startProcessing);
  * /api/admin/tokens/{tokenId}/complete:
  *   patch:
  *     summary: Complete a token
- *     description: Marks the specified token as completed.
  *     tags: [Admin]
  *     security:
  *       - bearerAuth: []
@@ -121,27 +97,18 @@ router.patch("/tokens/:tokenId/process", startProcessing);
  *         required: true
  *         schema:
  *           type: string
- *         description: ID of the token
  *     responses:
  *       200:
  *         description: Token completed successfully
- *       401:
- *         description: Authentication required or invalid token
- *       403:
- *         description: Admin access required
- *       404:
- *         description: Token not found
- *       409:
- *         description: Token completion conflict
  */
 router.patch("/tokens/:tokenId/complete", completeToken);
 
 /**
  * @swagger
- * /api/admin/tokens/{tokenId}/skip:
+ * /api/admin/tokens/{tokenId}/cancel:
  *   patch:
- *     summary: Skip a token
- *     description: Skips the specified customer token.
+ *     summary: Cancel a token
+ *     description: Cancels the specified customer token.
  *     tags: [Admin]
  *     security:
  *       - bearerAuth: []
@@ -151,19 +118,10 @@ router.patch("/tokens/:tokenId/complete", completeToken);
  *         required: true
  *         schema:
  *           type: string
- *         description: ID of the token
  *     responses:
  *       200:
- *         description: Token skipped successfully
- *       401:
- *         description: Authentication required or invalid token
- *       403:
- *         description: Admin access required
- *       404:
- *         description: Token not found
- *       409:
- *         description: Token skip conflict
+ *         description: Token cancelled successfully
  */
-router.patch("/tokens/:tokenId/skip", skipToken);
+router.patch("/tokens/:tokenId/cancel", cancelToken);
 
 module.exports = router;

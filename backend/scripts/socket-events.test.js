@@ -7,7 +7,6 @@ const eventsToTest = [
   "token:cancelled",
   "token:processing",
   "token:completed",
-  "token:skipped",
   "queue:position_updated",
 ];
 

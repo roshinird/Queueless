@@ -1,7 +1,7 @@
 
 const dotenv = require("dotenv");
 
-// Load environment variables from .env
+// Load environment variables
 dotenv.config();
 
 const requiredEnvVariables = [

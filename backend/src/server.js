@@ -29,7 +29,7 @@ const startServer = async () => {
     console.log("Redis Health Check:", redisResponse);
 
     // Start HTTP server
-    server.listen(env.PORT, () => {
+    server.listen(env.PORT, "0.0.0.0", () => {
       console.log("-----------------------------------");
       console.log("       QUEUELESS BACKEND");
       console.log("-----------------------------------");

@@ -105,8 +105,6 @@ function Register() {
             </label>
 
             <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-
               <input
                 type="text"
                 name="fullName"
@@ -125,8 +123,6 @@ function Register() {
             </label>
 
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-
               <input
                 type="email"
                 name="email"
@@ -145,8 +141,6 @@ function Register() {
             </label>
 
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -173,8 +167,6 @@ function Register() {
             </label>
 
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 name="confirmPassword"
